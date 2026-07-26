@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZZPInzicht – Al je freelance inkomsten in één overzicht</title>
+  <meta name="description" content="Combineer Fiverr, Upwork en Stripe. Zie wat je verdient, hoeveel BTW je opzij moet zetten, en exporteer je kwartaaloverzicht in één klik.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #ffffff; color: #1a1a1a; }
+    a { color: inherit; text-decoration: none; }
+
+    .hero { padding: 5rem 2rem 4rem; text-align: center; border-bottom: 1px solid #efefef; }
+    .badge { display: inline-block; background: #eff6ff; color: #2563eb; font-size: 12px; padding: 4px 14px; border-radius: 999px; margin-bottom: 1.5rem; font-weight: 500; }
+    .hero h1 { font-size: 2.4rem; font-weight: 600; color: #111; line-height: 1.2; max-width: 540px; margin: 0 auto 1rem; }
+    .hero p { font-size: 17px; color: #555; max-width: 440px; margin: 0 auto 2rem; line-height: 1.7; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: #111; color: #fff; border: none; padding: 12px 28px; border-radius: 8px; font-size: 15px; cursor: pointer; font-family: inherit; }
+    .btn-primary:hover { background: #333; }
+
+    .platforms { padding: 1.5rem 2rem; text-align: center; border-bottom: 1px solid #efefef; }
+    .platforms p { font-size: 11px; color: #aaa; margin-bottom: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .platform-list { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
+    .platform-tag { font-size: 14px; color: #666; display: flex; align-items: center; gap: 6px; }
+    .platform-tag i { font-size: 16px; color: #2563eb; }
+
+    .pain { padding: 4rem 2rem; border-bottom: 1px solid #efefef; }
+    .pain h2 { font-size: 1.4rem; font-weight: 600; color: #111; text-align: center; margin-bottom: 2rem; }
+    .pain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; max-width: 680px; margin: 0 auto; }
+    .pain-card { background: #f8f8f8; border-radius: 12px; padding: 1.25rem; }
+    .pain-card .icon { font-size: 22px; margin-bottom: 10px; }
+    .pain-card p { font-size: 14px; color: #555; line-height: 1.6; }
+
+    .features { padding: 4rem 2rem; border-bottom: 1px solid #efefef; background: #fafafa; }
+    .features h2 { font-size: 1.4rem; font-weight: 600; color: #111; text-align: center; margin-bottom: 2rem; }
+    .feature-list { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem; }
+    .feature-item { display: flex; gap: 14px; align-items: flex-start; }
+    .feature-item i { font-size: 20px; color: #2563eb; margin-top: 2px; flex-shrink: 0; }
+    .feature-item .title { font-size: 15px; font-weight: 600; color: #111; margin-bottom: 3px; }
+    .feature-item .desc { font-size: 14px; color: #666; line-height: 1.6; }
+
+    .waitlist { padding: 4rem 2rem; text-align: center; }
+    .waitlist h2 { font-size: 1.4rem; font-weight: 600; color: #111; margin-bottom: 0.5rem; }
+    .waitlist .sub { font-size: 15px; color: #666; margin-bottom: 2rem; }
+    .email-row { display: flex; gap: 8px; max-width: 420px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+    .email-row input { flex: 1; min-width: 220px; padding: 12px 16px; border-radius: 8px; border: 1px solid #ddd; font-size: 15px; font-family: inherit; outline: none; }
+    .email-row input:focus { border-color: #2563eb; }
+    .email-row button { background: #111; color: #fff; border: none; padding: 12px 22px; border-radius: 8px; font-size: 15px; cursor: pointer; font-family: inherit; }
+    .email-row button:hover { background: #333; }
+    .note { font-size: 12px; color: #aaa; margin-top: 1rem; }
+
+    .footer { padding: 2rem; text-align: center; border-top: 1px solid #efefef; }
+    .footer p { font-size: 13px; color: #aaa; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.8rem; }
+      .pain-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="badge">Binnenkort beschikbaar</div>
+  <h1>Al je freelance inkomsten in één overzicht</h1>
+  <p>Combineer Fiverr, Upwork en Stripe. Zie precies wat je verdient, hoeveel BTW je opzij moet zetten, en exporteer je kwartaaloverzicht in één klik.</p>
+  <div class="cta-row">
+    <button class="btn-primary" onclick="document.getElementById('email').focus()">Zet me op de wachtlijst</button>
+  </div>
+</section>
+
+<section class="platforms">
+  <p>Werkt met</p>
+  <div class="platform-list">
+    <span class="platform-tag"><i class="ti ti-brand-stripe"></i> Stripe</span>
+    <span class="platform-tag"><i class="ti ti-briefcase"></i> Fiverr</span>
+    <span class="platform-tag"><i class="ti ti-world"></i> Upwork</span>
+    <span class="platform-tag"><i class="ti ti-file-text"></i> Directe facturen</span>
+  </div>
+</section>
+
+<section class="pain">
+  <h2>Herken jij dit?</h2>
+  <div class="pain-grid">
+    <div class="pain-card">
+      <div class="icon">😤</div>
+      <p>Fiverr toont dollars, Upwork euros — je weet nooit wat je echt verdient</p>
+    </div>
+    <div class="pain-card">
+      <div class="icon">📊</div>
+      <p>Drie losse dashboards voor drie platforms, nooit een totaaloverzicht</p>
+    </div>
+    <div class="pain-card">
+      <div class="icon">😰</div>
+      <p>Elk kwartaal stress over hoeveel BTW je had moeten reserveren</p>
+    </div>
+    <div class="pain-card">
+      <div class="icon">📁</div>
+      <p>Belastingaangifte doen terwijl je alles terugzoekt uit oude CSV-exports</p>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <h2>Wat ZZPInzicht doet</h2>
+  <div class="feature-list">
+    <div class="feature-item">
+      <i class="ti ti-layout-dashboard"></i>
+      <div>
+        <p class="title">Alles in één dashboard</p>
+        <p class="desc">Importeer je CSV-exports van Fiverr en Upwork, koppel Stripe direct. Zie alles samen in euro's.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <i class="ti ti-calculator"></i>
+      <div>
+        <p class="title">Automatische BTW-berekening</p>
+        <p class="desc">Je ziet altijd hoeveel je opzij moet zetten. Geen verrassingen meer bij de aangifte.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <i class="ti ti-file-export"></i>
+      <div>
+        <p class="title">Kwartaalexport voor de Belastingdienst</p>
+        <p class="desc">Één klik en je hebt een overzicht klaar om in te vullen bij je aangifte omzetbelasting.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <i class="ti ti-currency-euro"></i>
+      <div>
+        <p class="title">Altijd in euro's</p>
+        <p class="desc">Dollars of ponden worden automatisch omgerekend op de dag van uitbetaling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="waitlist">
+  <h2>Wil jij als eerste toegang?</h2>
+  <p class="sub">Meld je aan voor de wachtlijst. Geen spam, alleen een berichtje als we live gaan.</p>
+  <div class="email-row">
+    <input type="email" id="email" placeholder="jouw@email.nl" />
+    <button onclick="handleSubmit()">Aanmelden</button>
+  </div>
+  <p class="note" id="note">Gratis te gebruiken bij launch</p>
+</section>
+
+<footer class="footer">
+  <p>ZZPInzicht · Gemaakt voor Nederlandse freelancers</p>
+</footer>
+
+<script>
+function handleSubmit() {
+  const email = document.getElementById('email').value;
+  if (!email || !email.includes('@')) {
+    document.getElementById('note').textContent = 'Vul een geldig emailadres in.';
+    return;
+  }
+  document.getElementById('note').textContent = '✓ Je staat op de lijst! We laten je weten als we live gaan.';
+  document.getElementById('email').value = '';
+}
+</script>
+
+</body>
+</html>
